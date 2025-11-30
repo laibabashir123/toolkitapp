@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolKit Master - All-in-One Professional Utilities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #4895ef;
+            --gray: #6c757d;
+            --gray-light: #adb5bd;
+            --bg-light: #ffffff;
+            --bg-dark: #121212;
+            --card-light: #ffffff;
+            --card-dark: #1e1e1e;
+            --text-light: #212529;
+            --text-dark: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-image img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle, .whatsapp-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+        }
+
+        .whatsapp-btn {
+            background: rgba(37, 211, 102, 0.8);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0;
+            min-height: calc(100vh - 280px);
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 25px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 12px 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .search-bar {
+            background: var(--card-dark);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .dark-mode .search-bar input {
+            color: var(--text-dark);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--gray-light);
+        }
+
+        .search-bar i {
+            color: var(--gray);
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category-btn {
+            background: var(--card-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+            color: var(--text-light);
+        }
+
+        .dark-mode .category-btn {
+            background: var(--card-dark);
+            color: var(--text-dark);
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tool-card {
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark-mode .tool-card {
+            background: var(--card-dark);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .tool-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .tool-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Tool Details */
+        .tool-details {
+            display: none;
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .dark-mode .tool-details {
+            background: var(--card-dark);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .tool-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .tool-title i {
+            color: var(--primary);
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Ad Container */
+        .ad-container {
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 15px;
+            text-align: center;
+            margin: 25px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .ad-container {
+            background: var(--card-dark);
+        }
+
+        .ad-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .ad-content {
+            height: 100px;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .dark-mode .ad-content {
+            background: linear-gradient(135deg, #2d3748, #4a5568);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-light);
+            padding: 30px 0;
+            color: var(--gray);
+            font-size: 14px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark-mode footer {
+            background: var(--card-dark);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .dark-mode .footer-bottom {
+            border-top-color: #444;
+        }
+
+        .app-version {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 15px;
+            }
+            
+            .tool-card {
+                padding: 15px 10px;
+            }
+            
+            .tool-icon, .tool-image {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .tool-name {
+                font-size: 13px;
+            }
+            
+            .logo h1 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .categories {
+                gap: 8px;
+            }
+            
+            .category-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Tool Specific Styles */
+        .tool-content {
+            margin-top: 20px;
+        }
+
+        .converter-inputs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .converter-inputs input, .converter-inputs select {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-light);
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        .dark-mode .converter-inputs input, .dark-mode .converter-inputs select {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            border-color: #444;
+        }
+
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .calc-display {
+            grid-column: 1 / span 4;
+            padding: 15px;
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            text-align: right;
+            font-size: 24px;
+            font-weight: 600;
+            border: 1px solid var(--gray-light);
+            margin-bottom: 10px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .dark-mode .calc-display {
+            background: var(--bg-dark);
+            border-color: #444;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            border-radius: var(--radius);
+            border: none;
+            background: var(--card-light);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .calc-btn {
+            background: var(--card-dark);
+            color: var(--text-dark);
+        }
+
+        .calc-btn.operator {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calc-btn.equals {
+            background: var(--success);
+            color: white;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-light);
+            background: var(--bg-light);
+            color: var(--text-light);
+            font-size: 16px;
+            resize: vertical;
+        }
+
+        .dark-mode .notes-textarea {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            border-color: #444;
+        }
+
+        .bmi-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bmi-inputs input {
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-light);
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        .dark-mode .bmi-inputs input {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            border-color: #444;
+        }
+
+        .bmi-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: var(--radius);
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .normal {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+
+        .overweight {
+            background: rgba(248, 150, 30, 0.2);
+            color: var(--warning);
+        }
+
+        .obese {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--danger);
+        }
+
+        .compass-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+        }
+
+        .compass-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compass-needle {
+            position: absolute;
+            width: 4px;
+            height: 100px;
+            background: var(--dark);
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            transform-origin: bottom center;
+            transition: transform 0.1s;
+        }
+
+        .dark-mode .compass-needle {
+            background: var(--light);
+        }
+
+        .compass-direction {
+            position: absolute;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .dark-mode .compass-direction {
+            color: var(--light);
+        }
+
+        .level-meter {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            background: var(--card-light);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .dark-mode .level-meter {
+            background: var(--card-dark);
+        }
+
+        .level-bubble {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s;
+        }
+
+        .level-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .level-line {
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode .level-line {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .level-line.center {
+            top: 50%;
+            background: var(--primary);
+            height: 2px;
+        }
+
+        .level-degree {
+            position: absolute;
+            right: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .flashlight-container {
+            text-align: center;
+        }
+
+        .flashlight-btn {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--card-light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            font-size: 50px;
+            color: var(--warning);
+        }
+
+        .dark-mode .flashlight-btn {
+            background: var(--card-dark);
+        }
+
+        .flashlight-btn.active {
+            background: var(--warning);
+            color: white;
+            box-shadow: 0 0 30px var(--warning);
+        }
+
+        .speed-test-container {
+            text-align: center;
+        }
+
+        .speed-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0%, var(--gray-light) 0%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .speed-circle::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: var(--card-light);
+        }
+
+        .dark-mode .speed-circle::before {
+            background: var(--card-dark);
+        }
+
+        .speed-value {
+            position: relative;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .speed-unit {
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .start-test-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .qr-scanner-container, .barcode-scanner-container {
+            text-align: center;
+        }
+
+        .scanner-placeholder {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            background: var(--bg-light);
+            border: 2px dashed var(--gray-light);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .dark-mode .scanner-placeholder {
+            background: var(--bg-dark);
+            border-color: #444;
+        }
+
+        .scanner-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        /* Premium Badge */
+        .premium-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--warning);
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 10px;
+        }
+
+        /* WhatsApp Contact Modal */
+        .whatsapp-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .whatsapp-content {
+            background: var(--card-light);
+            border-radius: var(--radius);
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .dark-mode .whatsapp-content {
+            background: var(--card-dark);
+        }
+
+        .whatsapp-icon {
+            font-size: 50px;
+            color: #25D366;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .whatsapp-content p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .whatsapp-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .whatsapp-actions button {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .whatsapp-contact {
+            background: #25D366;
+            color: white;
+        }
+
+        .whatsapp-cancel {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .dark-mode .whatsapp-cancel {
+            background: #444;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-image">
+                        <!-- Header Image -->
+                        <i class="fas fa-toolbox" style="color: var(--primary);"></i>
+                    </div>
+                    <h1>ToolKit Master</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="whatsapp-btn" id="whatsappBtn">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="search-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search for tools...">
+                </div>
+            </div>
+
+            <div class="categories">
+                <button class="category-btn active" data-category="all">All Tools</button>
+                <button class="category-btn" data-category="scanners">Scanners</button>
+                <button class="category-btn" data-category="tools">Daily Tools</button>
+                <button class="category-btn" data-category="converters">Converters</button>
+                <button class="category-btn" data-category="health">Health</button>
+                <button class="category-btn" data-category="documents">Documents</button>
+            </div>
+
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div class="ad-content">
+                    AdMob Ad Space
+                </div>
+            </div>
+
+            <div class="tool-details" id="toolDetails">
+                <!-- Tool details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About ToolKit Master</h3>
+                    <p>ToolKit Master is an all-in-one utility app that provides essential tools for everyday use. From QR scanners to unit converters, we've got you covered with professional-grade tools.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@toolkitmaster.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Tech Street, Digital City</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+1 (555) 987-6543</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#" style="color: var(--primary); text-decoration: none;">Privacy Policy</a></p>
+                    <p><a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a></p>
+                    <p><a href="#" style="color: var(--primary); text-decoration: none;">FAQ</a></p>
+                    <p><a href="#" style="color: var(--primary); text-decoration: none;">Support Center</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="app-version">ToolKit Master v2.5.1</div>
+                <div>© 2025 ToolKit Master. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Contact Modal -->
+    <div class="whatsapp-modal" id="whatsappModal">
+        <div class="whatsapp-content">
+            <div class="whatsapp-icon">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <h3>Contact Support</h3>
+            <p>Get help with ToolKit Master or share your feedback</p>
+            <div class="whatsapp-actions">
+                <button class="whatsapp-contact" id="whatsappContact">Contact via WhatsApp</button>
+                <button class="whatsapp-cancel" id="whatsappCancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample tools data with images
+        const tools = [
+            { 
+                id: 'qr-scanner', 
+                name: 'QR Scanner', 
+                icon: 'fas fa-qrcode', 
+                category: 'scanners',
+                image: 'https://cdn-icons-png.flaticon.com/512/761/761769.png'
+            },
+            { 
+                id: 'barcode-scanner', 
+                name: 'Barcode Scanner', 
+                icon: 'fas fa-barcode', 
+                category: 'scanners',
+                image: 'https://cdn-icons-png.flaticon.com/512/3144/3144456.png'
+            },
+            { 
+                id: 'flashlight', 
+                name: 'Flashlight', 
+                icon: 'fas fa-lightbulb', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/702/702814.png'
+            },
+            { 
+                id: 'compass', 
+                name: 'Compass', 
+                icon: 'fas fa-compass', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/854/854878.png'
+            },
+            { 
+                id: 'calculator', 
+                name: 'Calculator', 
+                icon: 'fas fa-calculator', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/3448/3448635.png'
+            },
+            { 
+                id: 'pdf-tools', 
+                name: 'PDF Tools', 
+                icon: 'fas fa-file-pdf', 
+                category: 'documents',
+                image: 'https://cdn-icons-png.flaticon.com/512/337/337946.png',
+                premium: true
+            },
+            { 
+                id: 'image-to-pdf', 
+                name: 'Image to PDF', 
+                icon: 'fas fa-file-image', 
+                category: 'documents',
+                image: 'https://cdn-icons-png.flaticon.com/512/2991/2991111.png'
+            },
+            { 
+                id: 'audio-recorder', 
+                name: 'Audio Recorder', 
+                icon: 'fas fa-microphone', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/2957/2957008.png'
+            },
+            { 
+                id: 'unit-converter', 
+                name: 'Unit Converter', 
+                icon: 'fas fa-balance-scale', 
+                category: 'converters',
+                image: 'https://cdn-icons-png.flaticon.com/512/3207/3207946.png'
+            },
+            { 
+                id: 'currency-converter', 
+                name: 'Currency Converter', 
+                icon: 'fas fa-money-bill-wave', 
+                category: 'converters',
+                image: 'https://cdn-icons-png.flaticon.com/512/2582/2582043.png'
+            },
+            { 
+                id: 'speed-test', 
+                name: 'Speed Test', 
+                icon: 'fas fa-tachometer-alt', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/2933/2933245.png'
+            },
+            { 
+                id: 'notes-pad', 
+                name: 'Notes Pad', 
+                icon: 'fas fa-sticky-note', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/3207/3207946.png'
+            },
+            { 
+                id: 'bmi-calculator', 
+                name: 'BMI Calculator', 
+                icon: 'fas fa-weight', 
+                category: 'health',
+                image: 'https://cdn-icons-png.flaticon.com/512/2332/2332957.png'
+            },
+            { 
+                id: 'file-cleaner', 
+                name: 'File Cleaner', 
+                icon: 'fas fa-broom', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/1046/1046745.png'
+            },
+            { 
+                id: 'level-meter', 
+                name: 'Level Meter', 
+                icon: 'fas fa-ruler-combined', 
+                category: 'tools',
+                image: 'https://cdn-icons-png.flaticon.com/512/2933/2933245.png'
+            }
+        ];
+
+        // DOM Elements
+        const toolsGrid = document.getElementById('toolsGrid');
+        const toolDetails = document.getElementById('toolDetails');
+        const searchInput = document.getElementById('searchInput');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const themeToggle = document.getElementById('themeToggle');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const whatsappModal = document.getElementById('whatsappModal');
+        const whatsappContact = document.getElementById('whatsappContact');
+        const whatsappCancel = document.getElementById('whatsappCancel');
+
+        // Initialize the app
+        function initApp() {
+            renderTools(tools);
+            setupEventListeners();
+            checkDarkModePreference();
+        }
+
+        // Render tools to the grid
+        function renderTools(toolsToRender) {
+            toolsGrid.innerHTML = '';
+            
+            toolsToRender.forEach(tool => {
+                const toolCard = document.createElement('div');
+                toolCard.className = 'tool-card';
+                toolCard.setAttribute('data-id', tool.id);
+                toolCard.setAttribute('data-category', tool.category);
+                
+                let toolImage = '';
+                if (tool.image) {
+                    toolImage = `<div class="tool-image" style="background-image: url('${tool.image}');"></div>`;
+                } else {
+                    toolImage = `<div class="tool-icon"><i class="${tool.icon}"></i></div>`;
+                }
+                
+                let premiumBadge = '';
+                if (tool.premium) {
+                    premiumBadge = '<div class="premium-badge">PRO</div>';
+                }
+                
+                toolCard.innerHTML = `
+                    ${premiumBadge}
+                    ${toolImage}
+                    <div class="tool-name">${tool.name}</div>
+                `;
+                
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Tool card clicks
+            toolsGrid.addEventListener('click', (e) => {
+                const toolCard = e.target.closest('.tool-card');
+                if (toolCard) {
+                    const toolId = toolCard.getAttribute('data-id');
+                    showToolDetails(toolId);
+                }
+            });
+
+            // Category filter
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const category = btn.getAttribute('data-category');
+                    filterTools(category);
+                });
+            });
+
+            // Search functionality
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                filterToolsBySearch(searchTerm);
+            });
+
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleDarkMode);
+
+            // WhatsApp button
+            whatsappBtn.addEventListener('click', () => {
+                whatsappModal.style.display = 'flex';
+            });
+
+            // WhatsApp modal actions
+            whatsappContact.addEventListener('click', () => {
+                // In a real app, this would open WhatsApp with a pre-filled message
+                window.open('https://wa.me/?text=Hi, I need help with ToolKit Master app', '_blank');
+                whatsappModal.style.display = 'none';
+            });
+
+            whatsappCancel.addEventListener('click', () => {
+                whatsappModal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === whatsappModal) {
+                    whatsappModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Filter tools by category
+        function filterTools(category) {
+            if (category === 'all') {
+                renderTools(tools);
+                return;
+            }
+            
+            const filteredTools = tools.filter(tool => tool.category === category);
+            renderTools(filteredTools);
+        }
+
+        // Filter tools by search term
+        function filterToolsBySearch(searchTerm) {
+            const activeCategory = document.querySelector('.category-btn.active').getAttribute('data-category');
+            let toolsToFilter = tools;
+            
+            if (activeCategory !== 'all') {
+                toolsToFilter = tools.filter(tool => tool.category === activeCategory);
+            }
+            
+            const filteredTools = toolsToFilter.filter(tool => 
+                tool.name.toLowerCase().includes(searchTerm)
+            );
+            
+            renderTools(filteredTools);
+        }
+
+        // Show tool details
+        function showToolDetails(toolId) {
+            const tool = tools.find(t => t.id === toolId);
+            if (!tool) return;
+            
+            // Hide tools grid and show tool details
+            toolsGrid.style.display = 'none';
+            document.querySelector('.categories').style.display = 'none';
+            document.querySelector('.search-container').style.display = 'none';
+            toolDetails.style.display = 'block';
+            
+            // Set tool details content based on tool ID
+            toolDetails.innerHTML = `
+                <div class="tool-header">
+                    <div class="tool-title">
+                        <i class="${tool.icon}"></i>
+                        <span>${tool.name}</span>
+                    </div>
+                    <button class="back-btn" id="backBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div class="tool-content" id="toolContent">
+                    ${getToolContent(toolId)}
+                </div>
+            `;
+            
+            // Add event listener to back button
+            document.getElementById('backBtn').addEventListener('click', () => {
+                toolsGrid.style.display = 'grid';
+                document.querySelector('.categories').style.display = 'flex';
+                document.querySelector('.search-container').style.display = 'block';
+                toolDetails.style.display = 'none';
+            });
+            
+            // Initialize tool functionality
+            initializeTool(toolId);
+        }
+
+        // Get tool-specific content
+        function getToolContent(toolId) {
+            switch(toolId) {
+                case 'qr-scanner':
+                    return `
+                        <div class="qr-scanner-container">
+                            <div class="scanner-placeholder">
+                                <div>QR Scanner Preview</div>
+                            </div>
+                            <button class="scanner-btn">Scan QR Code</button>
+                        </div>
+                    `;
+                case 'barcode-scanner':
+                    return `
+                        <div class="barcode-scanner-container">
+                            <div class="scanner-placeholder">
+                                <div>Barcode Scanner Preview</div>
+                            </div>
+                            <button class="scanner-btn">Scan Barcode</button>
+                        </div>
+                    `;
+                case 'flashlight':
+                    return `
+                        <div class="flashlight-container">
+                            <button class="flashlight-btn" id="flashlightBtn">
+                                <i class="fas fa-lightbulb"></i>
+                            </button>
+                            <p>Tap the bulb to toggle flashlight</p>
+                        </div>
+                    `;
+                case 'compass':
+                    return `
+                        <div class="compass-container">
+                            <div class="compass-circle">
+                                <div class="compass-needle" id="compassNeedle"></div>
+                                <div class="compass-direction" style="top: 10px; left: 50%; transform: translateX(-50%);">N</div>
+                                <div class="compass-direction" style="bottom: 10px; left: 50%; transform: translateX(-50%);">S</div>
+                                <div class="compass-direction" style="top: 50%; left: 10px; transform: translateY(-50%);">W</div>
+                                <div class="compass-direction" style="top: 50%; right: 10px; transform: translateY(-50%);">E</div>
+                            </div>
+                            <div style="text-align: center; margin-top: 20px;">
+                                <div id="compassDegree">0°</div>
+                                <div id="compassDirection">North</div>
+                            </div>
+                        </div>
+                    `;
+                case 'calculator':
+                    return `
+                        <div class="calculator">
+                            <div class="calc-display" id="calcDisplay">0</div>
+                            <button class="calc-btn" data-action="clear">C</button>
+                            <button class="calc-btn" data-action="backspace">⌫</button>
+                            <button class="calc-btn operator" data-action="percent">%</button>
+                            <button class="calc-btn operator" data-action="divide">/</button>
+                            <button class="calc-btn" data-value="7">7</button>
+                            <button class="calc-btn" data-value="8">8</button>
+                            <button class="calc-btn" data-value="9">9</button>
+                            <button class="calc-btn operator" data-action="multiply">×</button>
+                            <button class="calc-btn" data-value="4">4</button>
+                            <button class="calc-btn" data-value="5">5</button>
+                            <button class="calc-btn" data-value="6">6</button>
+                            <button class="calc-btn operator" data-action="subtract">-</button>
+                            <button class="calc-btn" data-value="1">1</button>
+                            <button class="calc-btn" data-value="2">2</button>
+                            <button class="calc-btn" data-value="3">3</button>
+                            <button class="calc-btn operator" data-action="add">+</button>
+                            <button class="calc-btn" data-value="0" style="grid-column: 1 / span 2;">0</button>
+                            <button class="calc-btn" data-value=".">.</button>
+                            <button class="calc-btn equals" data-action="equals">=</button>
+                        </div>
+                    `;
+                case 'unit-converter':
+                    return `
+                        <div class="converter-inputs">
+                            <input type="number" id="unitValue" placeholder="Value" value="1">
+                            <select id="unitFrom">
+                                <option value="meter">Meter</option>
+                                <option value="kilometer">Kilometer</option>
+                                <option value="centimeter">Centimeter</option>
+                                <option value="mile">Mile</option>
+                                <option value="foot">Foot</option>
+                            </select>
+                            <select id="unitTo">
+                                <option value="foot">Foot</option>
+                                <option value="meter">Meter</option>
+                                <option value="kilometer">Kilometer</option>
+                                <option value="centimeter">Centimeter</option>
+                                <option value="mile">Mile</option>
+                            </select>
+                        </div>
+                        <div style="text-align: center; font-size: 24px; font-weight: 600;" id="unitResult">
+                            1 Meter = 3.28084 Foot
+                        </div>
+                    `;
+                case 'currency-converter':
+                    return `
+                        <div class="converter-inputs">
+                            <input type="number" id="currencyValue" placeholder="Value" value="1">
+                            <select id="currencyFrom">
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                            </select>
+                            <select id="currencyTo">
+                                <option value="EUR">EUR - Euro</option>
+                                <option value="USD">USD - US Dollar</option>
+                                <option value="GBP">GBP - British Pound</option>
+                                <option value="JPY">JPY - Japanese Yen</option>
+                                <option value="CAD">CAD - Canadian Dollar</option>
+                            </select>
+                        </div>
+                        <div style="text-align: center; font-size: 24px; font-weight: 600;" id="currencyResult">
+                            1 USD = 0.85 EUR
+                        </div>
+                    `;
+                case 'speed-test':
+                    return `
+                        <div class="speed-test-container">
+                            <div class="speed-circle">
+                                <div class="speed-value">0<span class="speed-unit">Mbps</span></div>
+                            </div>
+                            <button class="start-test-btn" id="startSpeedTest">Start Speed Test</button>
+                            <div style="margin-top: 20px;">
+                                <div>Ping: <span id="pingValue">-</span> ms</div>
+                                <div>Download: <span id="downloadValue">-</span> Mbps</div>
+                                <div>Upload: <span id="uploadValue">-</span> Mbps</div>
+                            </div>
+                        </div>
+                    `;
+                case 'notes-pad':
+                    return `
+                        <textarea class="notes-textarea" id="notesTextarea" placeholder="Start typing your notes here..."></textarea>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="scanner-btn" id="saveNote">Save Note</button>
+                            <button class="scanner-btn" style="background: var(--gray);">Clear</button>
+                        </div>
+                    `;
+                case 'bmi-calculator':
+                    return `
+                        <div class="bmi-inputs">
+                            <input type="number" id="bmiHeight" placeholder="Height (cm)" value="170">
+                            <input type="number" id="bmiWeight" placeholder="Weight (kg)" value="70">
+                        </div>
+                        <button class="start-test-btn" id="calculateBmi" style="width: 100%;">Calculate BMI</button>
+                        <div class="bmi-result" id="bmiResult">
+                            Your BMI will appear here
+                        </div>
+                    `;
+                case 'level-meter':
+                    return `
+                        <div class="level-meter" id="levelMeter">
+                            <div class="level-lines">
+                                <div class="level-line" style="top: 10%;"></div>
+                                <div class="level-line" style="top: 20%;"></div>
+                                <div class="level-line" style="top: 30%;"></div>
+                                <div class="level-line" style="top: 40%;"></div>
+                                <div class="level-line center" style="top: 50%;"></div>
+                                <div class="level-line" style="top: 60%;"></div>
+                                <div class="level-line" style="top: 70%;"></div>
+                                <div class="level-line" style="top: 80%;"></div>
+                                <div class="level-line" style="top: 90%;"></div>
+                                <div class="level-degree" style="top: 10%;">80°</div>
+                                <div class="level-degree" style="top: 20%;">70°</div>
+                                <div class="level-degree" style="top: 30%;">60°</div>
+                                <div class="level-degree" style="top: 40%;">50°</div>
+                                <div class="level-degree" style="top: 50%;">0°</div>
+                                <div class="level-degree" style="top: 60%;">50°</div>
+                                <div class="level-degree" style="top: 70%;">60°</div>
+                                <div class="level-degree" style="top: 80%;">70°</div>
+                                <div class="level-degree" style="top: 90%;">80°</div>
+                            </div>
+                            <div class="level-bubble" id="levelBubble"></div>
+                        </div>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <div id="levelValue">Tilt: 0°</div>
+                        </div>
+                    `;
+                default:
+                    return `
+                        <div style="text-align: center; padding: 40px 0;">
+                            <i class="fas fa-tools" style="font-size: 60px; color: var(--gray); margin-bottom: 20px;"></i>
+                            <h3>${tool.name} Tool</h3>
+                            <p>This tool is under development and will be available soon.</p>
+                        </div>
+                    `;
+            }
+        }
+
+        // Initialize tool functionality
+        function initializeTool(toolId) {
+            switch(toolId) {
+                case 'flashlight':
+                    initializeFlashlight();
+                    break;
+                case 'compass':
+                    initializeCompass();
+                    break;
+                case 'calculator':
+                    initializeCalculator();
+                    break;
+                case 'unit-converter':
+                    initializeUnitConverter();
+                    break;
+                case 'currency-converter':
+                    initializeCurrencyConverter();
+                    break;
+                case 'speed-test':
+                    initializeSpeedTest();
+                    break;
+                case 'notes-pad':
+                    initializeNotesPad();
+                    break;
+                case 'bmi-calculator':
+                    initializeBMICalculator();
+                    break;
+                case 'level-meter':
+                    initializeLevelMeter();
+                    break;
+            }
+        }
+
+        // Flashlight functionality
+        function initializeFlashlight() {
+            const flashlightBtn = document.getElementById('flashlightBtn');
+            let isOn = false;
+            
+            flashlightBtn.addEventListener('click', () => {
+                isOn = !isOn;
+                flashlightBtn.classList.toggle('active', isOn);
+                
+                if (isOn) {
+                    flashlightBtn.innerHTML = '<i class="fas fa-lightbulb"></i>';
+                    document.body.style.backgroundColor = 'white';
+                    document.body.style.color = 'black';
+                } else {
+                    flashlightBtn.innerHTML = '<i class="fas fa-lightbulb"></i>';
+                    document.body.style.backgroundColor = '';
+                    document.body.style.color = '';
+                }
+            });
+        }
+
+        // Compass functionality
+        function initializeCompass() {
+            const compassNeedle = document.getElementById('compassNeedle');
+            const compassDegree = document.getElementById('compassDegree');
+            const compassDirection = document.getElementById('compassDirection');
+            
+            // Simulate compass movement for demo
+            let degree = 0;
+            setInterval(() => {
+                degree = (degree + 1) % 360;
+                compassNeedle.style.transform = `translateX(-50%) rotate(${degree}deg)`;
+                compassDegree.textContent = `${degree}°`;
+                
+                // Determine direction
+                let direction = 'North';
+                if (degree > 45 && degree <= 135) direction = 'East';
+                else if (degree > 135 && degree <= 225) direction = 'South';
+                else if (degree > 225 && degree <= 315) direction = 'West';
+                
+                compassDirection.textContent = direction;
+            }, 100);
+        }
+
+        // Calculator functionality
+        function initializeCalculator() {
+            const calcDisplay = document.getElementById('calcDisplay');
+            const calcButtons = document.querySelectorAll('.calc-btn');
+            
+            let currentInput = '0';
+            let previousInput = '';
+            let operation = null;
+            let resetScreen = false;
+            
+            calcButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const action = button.getAttribute('data-action');
+                    const value = button.getAttribute('data-value');
+                    
+                    if (value !== null) {
+                        inputNumber(value);
+                    } else if (action !== null) {
+                        handleAction(action);
+                    }
+                });
+            });
+            
+            function inputNumber(num) {
+                if (currentInput === '0' || resetScreen) {
+                    currentInput = num;
+                    resetScreen = false;
+                } else {
+                    currentInput += num;
+                }
+                updateDisplay();
+            }
+            
+            function handleAction(action) {
+                switch (action) {
+                    case 'clear':
+                        currentInput = '0';
+                        previousInput = '';
+                        operation = null;
+                        break;
+                    case 'backspace':
+                        if (currentInput.length > 1) {
+                            currentInput = currentInput.slice(0, -1);
+                        } else {
+                            currentInput = '0';
+                        }
+                        break;
+                    case 'percent':
+                        currentInput = (parseFloat(currentInput) / 100).toString();
+                        break;
+                    case 'add':
+                    case 'subtract':
+                    case 'multiply':
+                    case 'divide':
+                        if (previousInput !== '' && operation !== null) {
+                            calculate();
+                        }
+                        operation = action;
+                        previousInput = currentInput;
+                        resetScreen = true;
+                        break;
+                    case 'equals':
+                        if (previousInput !== '' && operation !== null) {
+                            calculate();
+                            operation = null;
+                            previousInput = '';
+                        }
+                        break;
+                }
+                updateDisplay();
+            }
+            
+            function calculate() {
+                let result;
+                const prev = parseFloat(previousInput);
+                const current = parseFloat(currentInput);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (operation) {
+                    case 'add':
+                        result = prev + current;
+                        break;
+                    case 'subtract':
+                        result = prev - current;
+                        break;
+                    case 'multiply':
+                        result = prev * current;
+                        break;
+                    case 'divide':
+                        result = prev / current;
+                        break;
+                    default:
+                        return;
+                }
+                
+                currentInput = result.toString();
+                resetScreen = true;
+            }
+            
+            function updateDisplay() {
+                calcDisplay.textContent = currentInput;
+            }
+        }
+
+        // Unit Converter functionality
+        function initializeUnitConverter() {
+            const unitValue = document.getElementById('unitValue');
+            const unitFrom = document.getElementById('unitFrom');
+            const unitTo = document.getElementById('unitTo');
+            const unitResult = document.getElementById('unitResult');
+            
+            function convertUnits() {
+                const value = parseFloat(unitValue.value) || 0;
+                const from = unitFrom.value;
+                const to = unitTo.value;
+                
+                // Conversion factors to meters
+                const toMeter = {
+                    meter: 1,
+                    kilometer: 1000,
+                    centimeter: 0.01,
+                    mile: 1609.34,
+                    foot: 0.3048
+                };
+                
+                // Convert from source unit to meters, then to target unit
+                const valueInMeters = value * toMeter[from];
+                const result = valueInMeters / toMeter[to];
+                
+                unitResult.textContent = `${value} ${from} = ${result.toFixed(5)} ${to}`;
+            }
+            
+            unitValue.addEventListener('input', convertUnits);
+            unitFrom.addEventListener('change', convertUnits);
+            unitTo.addEventListener('change', convertUnits);
+            
+            convertUnits(); // Initial conversion
+        }
+
+        // Currency Converter functionality
+        function initializeCurrencyConverter() {
+            const currencyValue = document.getElementById('currencyValue');
+            const currencyFrom = document.getElementById('currencyFrom');
+            const currencyTo = document.getElementById('currencyTo');
+            const currencyResult = document.getElementById('currencyResult');
+            
+            // Mock exchange rates (in a real app, you would fetch these from an API)
+            const exchangeRates = {
+                USD: { EUR: 0.85, GBP: 0.73, JPY: 110.15, CAD: 1.25, USD: 1 },
+                EUR: { USD: 1.18, GBP: 0.86, JPY: 129.55, CAD: 1.47, EUR: 1 },
+                GBP: { USD: 1.37, EUR: 1.16, JPY: 150.89, CAD: 1.71, GBP: 1 },
+                JPY: { USD: 0.0091, EUR: 0.0077, GBP: 0.0066, CAD: 0.011, JPY: 1 },
+                CAD: { USD: 0.80, EUR: 0.68, GBP: 0.58, JPY: 88.25, CAD: 1 }
+            };
+            
+            function convertCurrency() {
+                const value = parseFloat(currencyValue.value) || 0;
+                const from = currencyFrom.value;
+                const to = currencyTo.value;
+                
+                const rate = exchangeRates[from][to];
+                const result = value * rate;
+                
+                currencyResult.textContent = `${value} ${from} = ${result.toFixed(2)} ${to}`;
+            }
+            
+            currencyValue.addEventListener('input', convertCurrency);
+            currencyFrom.addEventListener('change', convertCurrency);
+            currencyTo.addEventListener('change', convertCurrency);
+            
+            convertCurrency(); // Initial conversion
+        }
+
+        // Speed Test functionality
+        function initializeSpeedTest() {
+            const startSpeedTest = document.getElementById('startSpeedTest');
+            const speedCircle = document.querySelector('.speed-circle');
+            const speedValue = document.querySelector('.speed-value');
+            const pingValue = document.getElementById('pingValue');
+            const downloadValue = document.getElementById('downloadValue');
+            const uploadValue = document.getElementById('uploadValue');
+            
+            startSpeedTest.addEventListener('click', () => {
+                // Reset values
+                speedValue.innerHTML = '0<span class="speed-unit">Mbps</span>';
+                pingValue.textContent = '-';
+                downloadValue.textContent = '-';
+                uploadValue.textContent = '-';
+                
+                // Simulate speed test
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 2;
+                    speedCircle.style.background = `conic-gradient(var(--primary) ${progress}%, var(--gray-light) 0%)`;
+                    speedValue.innerHTML = `${progress}<span class="speed-unit">Mbps</span>`;
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        // Set final values
+                        pingValue.textContent = '24';
+                        downloadValue.textContent = '95.6';
+                        uploadValue.textContent = '42.3';
+                    }
+                }, 50);
+            });
+        }
+
+        // Notes Pad functionality
+        function initializeNotesPad() {
+            const notesTextarea = document.getElementById('notesTextarea');
+            const saveNote = document.getElementById('saveNote');
+            
+            // Load saved note from localStorage
+            const savedNote = localStorage.getItem('toolkitMaster_note');
+            if (savedNote) {
+                notesTextarea.value = savedNote;
+            }
+            
+            saveNote.addEventListener('click', () => {
+                localStorage.setItem('toolkitMaster_note', notesTextarea.value);
+                alert('Note saved successfully!');
+            });
+        }
+
+        // BMI Calculator functionality
+        function initializeBMICalculator() {
+            const calculateBmi = document.getElementById('calculateBmi');
+            const bmiHeight = document.getElementById('bmiHeight');
+            const bmiWeight = document.getElementById('bmiWeight');
+            const bmiResult = document.getElementById('bmiResult');
+            
+            calculateBmi.addEventListener('click', () => {
+                const height = parseFloat(bmiHeight.value) / 100; // Convert cm to m
+                const weight = parseFloat(bmiWeight.value);
+                
+                if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+                    bmiResult.textContent = 'Please enter valid height and weight';
+                    bmiResult.className = 'bmi-result';
+                    return;
+                }
+                
+                const bmi = weight / (height * height);
+                let category = '';
+                let resultClass = '';
+                
+                if (bmi < 18.5) {
+                    category = 'Underweight';
+                    resultClass = 'normal';
+                } else if (bmi < 25) {
+                    category = 'Normal weight';
+                    resultClass = 'normal';
+                } else if (bmi < 30) {
+                    category = 'Overweight';
+                    resultClass = 'overweight';
+                } else {
+                    category = 'Obese';
+                    resultClass = 'obese';
+                }
+                
+                bmiResult.innerHTML = `Your BMI: <strong>${bmi.toFixed(1)}</strong><br>Category: <strong>${category}</strong>`;
+                bmiResult.className = `bmi-result ${resultClass}`;
+            });
+        }
+
+        // Level Meter functionality
+        function initializeLevelMeter() {
+            const levelMeter = document.getElementById('levelMeter');
+            const levelBubble = document.getElementById('levelBubble');
+            const levelValue = document.getElementById('levelValue');
+            
+            // Simulate device orientation for demo
+            let tiltX = 0;
+            let tiltY = 0;
+            
+            setInterval(() => {
+                // Simulate slight movement
+                tiltX += (Math.random() - 0.5) * 10;
+                tiltY += (Math.random() - 0.5) * 10;
+                
+                // Constrain values
+                tiltX = Math.max(-40, Math.min(40, tiltX));
+                tiltY = Math.max(-40, Math.min(40, tiltY));
+                
+                // Update bubble position
+                const bubbleX = 50 + tiltX;
+                const bubbleY = 50 + tiltY;
+                levelBubble.style.left = `${bubbleX}%`;
+                levelBubble.style.top = `${bubbleY}%`;
+                
+                // Calculate tilt angle
+                const tiltAngle = Math.sqrt(tiltX * tiltX + tiltY * tiltY);
+                levelValue.textContent = `Tilt: ${tiltAngle.toFixed(1)}°`;
+            }, 200);
+        }
+
+        // Dark mode functionality
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('toolkitMaster_darkMode', isDarkMode);
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('i');
+            if (isDarkMode) {
+                icon.className = 'fas fa-sun';
+            } else {
+                icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Check for dark mode preference
+        function checkDarkModePreference() {
+            const savedDarkMode = localStorage.getItem('toolkitMaster_darkMode');
+            if (savedDarkMode === 'true') {
+                document.body.classList.add('dark-mode');
+                const icon = themeToggle.querySelector('i');
+                icon.className = 'fas fa-sun';
+            }
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
